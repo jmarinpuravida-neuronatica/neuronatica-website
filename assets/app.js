@@ -98,13 +98,13 @@ document.querySelectorAll('form[data-ajax]').forEach(form=>{
     const ok=form.querySelector('.ok'), err=form.querySelector('.err'), btn=form.querySelector('button[type="submit"]');
     ok&&ok.classList.remove('show'); err&&err.classList.remove('show');
     let valid=true;
-    form.querySelectorAll('[required]').forEach(f=>{const bad=!f.value.trim()||(f.type==='email'&&!f.value.includes('@'));f.style.borderColor=bad?'var(--red)':'';if(bad&&valid){f.focus();valid=false;}});
+    form.querySelectorAll('[required]').forEach(f=>{const bad=f.type==='checkbox'?!f.checked:(!f.value.trim()||(f.type==='email'&&!f.value.includes('@')));f.style.borderColor=bad?'var(--red)':'';if(f.type==='checkbox')f.closest('label')?.classList.toggle('bad',bad);if(bad&&valid){f.focus();valid=false;}});
     if(!valid) return;
-    if(form.action.includes('YOUR_FORM_ID')){ /* not configured yet: demo success */ openModal(ok); form.querySelectorAll('.field').forEach(f=>f.value=''); return; }
+    if(form.action.includes('YOUR_FORM_ID')){ /* not configured yet: demo success */ openModal(ok); form.querySelectorAll('.field').forEach(f=>f.value='');form.querySelectorAll('input[type=checkbox]').forEach(f=>f.checked=false); return; }
     btn&&btn.setAttribute('aria-busy','true');
     try{
       const r=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}});
-      if(r.ok){openModal(ok);form.querySelectorAll('.field').forEach(f=>f.value='');}
+      if(r.ok){openModal(ok);form.querySelectorAll('.field').forEach(f=>f.value='');form.querySelectorAll('input[type=checkbox]').forEach(f=>f.checked=false);}
       else err&&err.classList.add('show');
     }catch(_){err&&err.classList.add('show');}
     btn&&btn.removeAttribute('aria-busy');

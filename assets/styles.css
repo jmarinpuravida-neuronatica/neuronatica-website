@@ -760,3 +760,8 @@ nav.scrolled .logo .iso-img{width:44px;height:44px}
 .prod-grid.compact .prod-copy .ctas{margin-top:26px}
 @media (min-width:1001px){.pcards:has(.pc:nth-child(5)){grid-template-columns:repeat(5,1fr)}.eng-grid:has(.eng:nth-child(5)){grid-template-columns:repeat(5,1fr)}}
 @media (max-width:1000px){.vboard{max-width:560px}}
+/* ===== consent checkbox ===== */
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--muted);font-weight:400;cursor:pointer}
+.consent input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--blue-ink)}
+.consent a{color:var(--blue-ink);text-decoration:underline}
+.consent.bad{color:var(--red-ink)}
